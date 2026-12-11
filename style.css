@@ -53,21 +53,21 @@ details li { margin: 5px 0; }
 details li b { color: var(--text); font-weight: 600; }
 
 .block-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; font-weight: 600; }
-.set { display: grid; grid-template-columns: 1fr 62px 48px 60px 44px; gap: 6px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) 58px 44px 58px 44px; gap: 6px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
 .set:first-of-type { border-top: 0; }
-.set .name { font-size: 14px; line-height: 1.25; }
+.set .name { font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; }
 .set .name span { display: block; color: var(--muted); font-size: 12px; }
-.set input, .set select, .field input, textarea {
+.set input, .set select, .field input, .field select, textarea {
   width: 100%; height: 40px; background: var(--card2); border: 1px solid var(--line); border-radius: 10px;
   text-align: center; padding: 0 4px; appearance: none; -webkit-appearance: none; outline: none;
 }
-.set input:focus, .set select:focus, .field input:focus, textarea:focus { border-color: var(--accent); }
+.set input:focus, .set select:focus, .field input:focus, .field select:focus, textarea:focus { border-color: var(--accent); }
 .set select:invalid, .set select.empty { color: var(--muted); }
 .check { width: 44px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--muted); font-size: 18px; }
 .set.done .check { background: var(--accent); border-color: var(--accent); color: #0b0d10; }
 .set.done .name, .set.done input, .set.done select { opacity: .55; }
 .set.next .name { color: var(--accent); }
-.cols { display: grid; grid-template-columns: 1fr 62px 48px 60px 44px; gap: 6px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 58px 44px 58px 44px; gap: 6px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; }
 .cols span:first-child { text-align: left; }
 
 textarea { height: 84px; text-align: left; padding: 10px; resize: vertical; }
@@ -139,3 +139,5 @@ pre { white-space: pre-wrap; word-break: break-word; font: 12px/1.5 ui-monospace
 #nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); font-size: 11px; }
 #nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 #nav button.on { color: var(--accent); }
+.field.wide { grid-template-columns: 1fr 150px; }
+#nav span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

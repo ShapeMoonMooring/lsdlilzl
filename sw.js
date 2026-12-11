@@ -1,6 +1,6 @@
 // Network first so updates show up at once; the cache only serves the app offline in the gym.
-const CACHE = 'ladder-log-v2';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'icon.svg', 'manifest.webmanifest'];
+const CACHE = 'ladder-log-v4';
+const FILES = ['./', 'index.html', 'style.css', 'i18n.js', 'app.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
