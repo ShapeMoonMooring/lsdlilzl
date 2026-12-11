@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit · 16 kg</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#08090b;color:white}
+main{position:relative;width:min(100%,100svh,760px)}
+svg{display:block;width:100%}
+button{position:absolute;right:5%;bottom:5%;width:44px;height:44px;border:1px solid #ffffff38;border-radius:50%;background:#111216;color:white;cursor:pointer;display:grid;place-items:center}
+button:hover,button:focus-visible{background:#33353a}
+button:before{content:"";width:4px;height:12px;border-inline:3px solid}
+button[aria-label=Play]:before{width:0;height:0;border:7px solid transparent;border-left:11px solid white;border-right:none;margin-left:3px}
+</style>
+<main>
+<svg viewBox="-350 -350 700 700" role="img" aria-label="A polished black 16 kilogram kettlebell floats among orbiting stars, then a man looks up and presses two kettlebells overhead">
+<defs>
+  <radialGradient id="sky"><stop stop-color="#42464d"/><stop offset=".62" stop-color="#17191e"/><stop offset="1" stop-color="#08090b"/></radialGradient>
+  <radialGradient id="iron" cx=".33" cy=".21" r=".8">
+    <stop stop-color="#696d74"/><stop offset=".28" stop-color="#36393f"/><stop offset=".64" stop-color="#101115"/><stop offset=".85" stop-color="#030406"/><stop offset=".96" stop-color="#22252b"/><stop offset="1" stop-color="#686b72"/>
+  </radialGradient>
+  <linearGradient id="steel">
+    <stop stop-color="#92969c"/><stop offset=".05" stop-color="#232529"/><stop offset=".18" stop-color="#090a0c"/><stop offset=".33" stop-color="#54565b"/><stop offset=".54" stop-color="#292c31"/><stop offset=".8" stop-color="#07080a"/><stop offset=".94" stop-color="#36383c"/><stop offset="1" stop-color="#999da4"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".65" y2="1">
+    <stop stop-color="white"/><stop offset=".42" stop-color="#84888e"/><stop offset=".7" stop-color="#0c0d10"/><stop offset="1" stop-color="#d9dade"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop stop-color="white"/><stop offset=".15" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <radialGradient id="shade"><stop/><stop offset="1" stop-opacity="0"/></radialGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+  <path id="grip" d="M-78 -29 C-100 -76 -132 -103 -101 -145 C-79 -175 79 -175 101 -145 C132 -103 100 -76 78 -29"/>
+  <path id="body" d="M-83 154 C-154 108 -157 5 -91 -45 C-45 -79 45 -79 91 -45 C157 5 154 108 83 154 Q77 159 65 159 H-65 Q-77 159 -83 154Z"/>
+  <path id="spark" fill="white" d="M0 -17 Q1 -1 12 0 Q1 1 0 17 Q-1 1 -12 0 Q-1 -1 0 -17"/>
+</defs>
+<circle r="350" fill="url(#sky)"/>
+<g fill="none" stroke="#fff" opacity=".22">
+  <circle r="260" stroke-dasharray="1 7.168"/>
+  <circle r="233" opacity=".4"/>
+  <path d="M0 -273v24 M0 273v-24 M-273 0h24 M273 0h-24"/>
+</g>
+<ellipse id="shadow" cy="222" rx="150" ry="19" fill="url(#shade)"/>
+<g id="back"></g>
+<defs>
+<linearGradient id="skin" x2=".9" y2=".4">
+ <stop stop-color="#fff"/><stop offset=".38" stop-color="#c0c3ca"/><stop offset=".75" stop-color="#646974"/><stop offset="1" stop-color="#31353c"/>
+</linearGradient>
+<g id="art">
+  <g fill="none" stroke-linecap="round">
+    <use href="#grip" stroke="url(#rim)" stroke-width="49"/>
+    <use href="#grip" stroke="url(#steel)" stroke-width="45"/>
+    <use href="#grip" stroke="#020305" stroke-width="20" opacity=".5" filter="url(#soft)" transform="translate(1 6)"/>
+    <path d="M-125 -115 Q-128 -169 -67 -178 Q-18 -187 42 -181" stroke="white" opacity=".85" stroke-width="4" filter="url(#soft)"/>
+    <path d="M-118 -145 Q-101 -184 -9 -183 M92 -120 Q90 -145 45 -144" stroke="#fff" opacity=".8" stroke-width="2"/>
+  </g>
+  <use href="#body" fill="url(#iron)" stroke="url(#rim)" stroke-width="2"/>
+  <g fill="none" stroke="white" stroke-linecap="round">
+    <path d="M-129 49 Q-123 -40 -31 -61" opacity=".36" filter="url(#soft)" stroke-width="8"/>
+    <path d="M-131 33 Q-118 -41 -37 -63 M104 131 Q138 92 130 34" stroke-width="2" opacity=".8"/>
+    <path d="M-104 -2 Q-87 -31 -51 -40" stroke-width="10" opacity=".2" filter="url(#soft)"/>
+  </g>
+  <g transform="translate(0 46)" text-anchor="middle" fill="#fafafa" font-family="Arial,sans-serif">
+    <circle r="66" fill="#090a0d" fill-opacity=".54" stroke="url(#rim)" stroke-width="1.5"/>
+    <circle r="60" fill="none" stroke="#fff" opacity=".16"/>
+    <text y="13" x="-2" font-size="68" letter-spacing="-4" font-weight="bold">16</text>
+    <text y="38" x="3" font-size="14" letter-spacing="6" font-weight="bold">KG</text>
+  </g>
+  <use href="#spark" x="-103" y="-161" id="glint"/>
+</g>
+<g id="arm">
+ <g id="upper">
+  <path d="M-19 0 Q-17 -37 24 -26 Q56 -29 80 -16 Q109 -14 104 6 Q101 21 76 16 Q44 27 14 20 Q-20 23 -19 0" fill="url(#skin)" stroke="#e8ebef"/>
+  <path d="M15 16 Q42 9 56 0 L46 12 88 6 72 15 40 21Z" fill="#343943"/>
+ </g>
+ <g id="fore">
+  <path d="M-12 -6 Q-3 -27 34 -20 L90 -12 90 11 Q61 11 32 20 Q-13 26 -12 -6" fill="url(#skin)" stroke="#ddd"/>
+  <path d="M0 10 L69 2 38 15 12 18Z" fill="#494e56"/>
+  <path d="M68 -15 L86 -14 86 13 68 15Z" fill="#101116" stroke="#999"/>
+ </g>
+</g>
+<g id="fist">
+ <rect x="-17" y="-12" width="34" height="24" rx="8" fill="url(#skin)" stroke="white"/>
+ <path d="M-9 -10v11 M0 -11v12 M9 -10v10" stroke="#41444b"/>
+ <path d="M-17 6 Q-20 -8 -10 -3 L2 4 Q6 12 -9 11Z" fill="#c1c4cc" stroke="#43454d"/>
+</g>
+</defs>
+<g id="man">
+ <use href="#arm"/><use href="#arm" transform="scale(-1 1)"/>
+ <path d="M-25 -50 L-29 -10 -77 7 Q-94 54 0 79 Q94 54 77 7 L29 -10 24 -52Z" fill="url(#skin)"/>
+ <path d="M-22 -45 L25 -45 11 -4 -2 16Z" fill="#363942"/>
+ <path d="M-78 7 L-43 -6 Q-40 45 0 41 Q40 45 43 -6 L78 7 Q63 45 81 67 L57 151 67 194 Q0 218 -67 194 L-57 151 -81 67 Q-63 45 -78 7Z" fill="url(#iron)" stroke="url(#rim)" stroke-width="2"/>
+ <path d="M-66 29 L-43 67 -4 76 -48 76 -60 64 -35 105 -69 70Z M65 66 L20 145 60 107 30 162 55 152Z" fill="#08090c" opacity=".75"/>
+ <path d="M-58 169 Q0 183 58 169 L66 194 Q0 214 -66 194Z" fill="#0c0d11" stroke="#555"/>
+ <path d="M-13 89h26 M-13 97h18 M-13 105h10" stroke="white" stroke-width="4"/>
+ <g id="head">
+  <path d="M-30 -48 Q-51 -98 -9 -111 Q29 -116 33 -85 L32 -74 43 -61 35 -58 34 -43 Q33 -30 22 -30 L-9 -36Z" fill="url(#skin)" stroke="#eee"/>
+  <path d="M-31 -44 Q-56 -91 -30 -111 Q-17 -127 14 -118 L36 -120 31 -111 42 -112 Q40 -92 11 -94 L-9 -91 -14 -64Z" fill="#090a0d" stroke="#afb2bc" stroke-width="2"/>
+  <path d="M-18 -75 L-5 -55 12 -48 23 -55 36 -53 35 -39 Q36 -21 17 -25 L-7 -33 -24 -54Z" fill="#13151b"/>
+  <path d="M-15 -63 Q-32 -82 -30 -61 Q-25 -46 -16 -51" fill="#a5a8b1" stroke="#333"/>
+  <path d="M9 -78 L29 -82 27 -77 12 -74Z" fill="#090a0d"/>
+  <path d="M12 -70 L28 -74 26 -68Z" fill="white"/><circle cx="24" cy="-72" r="2.6"/>
+  <path d="M24 -48h11 M-34 -95 Q-25 -111 0 -112" stroke="#bfc3cc" fill="none" stroke-width="2"/>
+ </g>
+</g>
+<g id="bell"><use href="#art"/></g>
+<use id="second" href="#art"/>
+<g id="hands"><use href="#fist" id="right"/><use href="#fist" id="left"/></g>
+<g id="front"></g>
+</svg>
+<button aria-label="Pause"></button>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const button = document.querySelector('button');
+function orbit(tilt, radius, height, speed, offset) {
+  const arc = sweep => `M${-radius} 0 A${radius} ${height} 0 0 ${sweep} ${radius} 0`;
+  const halves = ['back','front'].map((layer,i) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('transform', 'rotate('+tilt+')');
+    g.innerHTML = `<path d="${arc(1-i)}" fill="none" stroke="white" opacity="${i ? .54 : .28}"/>
+      <g><circle r="26" fill="url(#glow)"/><use href="#spark"/><circle r="3" fill="white"/></g>`;
+    get(layer).append(g);
+    return g.lastElementChild;
+  });
+  return time => {
+    const a = speed*time + offset, z = Math.sin(a);
+    halves.forEach((star,i) => {
+      star.style.display = i === Number(z>=0) ? '' : 'none';
+      star.setAttribute('transform',`translate(${radius*Math.cos(a)} ${height*z}) rotate(${-tilt}) scale(${.83+.32*z})`);
+    });
+  };
+}
+const stars = [orbit(-22,298,79,1,.58), orbit(32,276,86,-1.5,3.37)];
+function draw(t) {
+  const lift = Math.sin(t*2);
+  const seconds = t*6/Math.PI % 12;
+  const ease = x => (1-Math.cos(Math.PI*Math.max(0,Math.min(1,x))))/2;
+  const split = ease(seconds-1.5)*ease(11.5-seconds);
+  const press = (1-Math.cos(Math.PI*Math.min(8,Math.max(0,seconds-2.5))/2))/2;
+  const angle = .52-1.94*press;
+  const elbowX = 73+92*Math.cos(angle), elbowY = 27+92*Math.sin(angle);
+  const x = elbowX-8+16*press, y = elbowY-90;
+  get('upper').setAttribute('transform',`translate(73 27) rotate(${angle*180/Math.PI})`);
+  get('fore').setAttribute('transform',`translate(${elbowX} ${elbowY}) rotate(${-95+10*press})`);
+  get('head').setAttribute('transform',`rotate(${-25-12*press} 0 -45)`);
+  get('man').style.opacity=get('hands').style.opacity=ease((split-.45)*2);
+  get('second').style.opacity=split;
+  for(const side of [-1,1]){
+    get(side===1?'right':'left').setAttribute('transform',`translate(${side*x} ${y}) scale(${side} 1)`);
+    get(side===1?'bell':'second').setAttribute('transform',
+      `translate(${side*(x+21)*split} ${(y+50)*split-15*lift*(1-split)}) rotate(${3*Math.sin(t)*(1-split)-side*23*split}) scale(${1-.66*split})`);
+  }
+  get('shadow').setAttribute('rx',145+19*lift);
+  get('shadow').style.opacity=.82-.18*lift;
+  get('glint').style.opacity=Math.pow((1+Math.cos(4*t))/2,6);
+  stars.forEach(move=>move(t));
+}
+let elapsed=0, start, frame;
+function animate(now) {
+  draw((elapsed+now-start)*Math.PI/6000);
+  frame=requestAnimationFrame(animate);
+}
+function play(on) {
+  button.setAttribute('aria-label',on?'Pause':'Play');
+  if(on){start=performance.now(); animate(start)}
+  else if(frame){cancelAnimationFrame(frame);elapsed+=performance.now()-start;frame=null}
+}
+draw(0);
+play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+button.onclick=()=>play(!frame);
+</script>
+</html>
