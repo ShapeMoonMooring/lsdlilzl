@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Ladder Log</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="view"></main>
+
+<div id="timerbar" hidden>
+  <button class="tb-main" data-act="tab" data-tab="timer" aria-label="Open timer">
+    <span id="tb-label">Rest</span>
+    <strong id="tb-time">0:00</strong>
+  </button>
+  <button data-act="timer-add" data-sec="15">+15s</button>
+  <button data-act="timer-stop" aria-label="Stop timer">✕</button>
+  <div id="tb-progress"></div>
+</div>
+
+<div id="toast" hidden></div>
+
+<nav id="nav">
+  <button data-act="tab" data-tab="workout"><svg viewBox="0 0 24 24"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/></svg><span>Workout</span></button>
+  <button data-act="tab" data-tab="plan"><svg viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg><span>Plan</span></button>
+  <button data-act="tab" data-tab="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M10 3h4"/></svg><span>Timer</span></button>
+  <button data-act="tab" data-tab="results"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V6M17 16v-8"/></svg><span>Results</span></button>
+  <button data-act="tab" data-tab="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
