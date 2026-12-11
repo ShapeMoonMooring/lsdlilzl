@@ -31,8 +31,31 @@ let lastBeepEnd = 0;
 function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
-    return { ...DEFAULTS, ...raw, weights: { ...DEFAULTS.weights, ...raw.weights }, rest: { ...DEFAULTS.rest, ...raw.rest }, cur: { ...DEFAULTS.cur, ...raw.cur } };
-  } catch { return structuredClone(DEFAULTS); }
+    const s = { ...DEFAULTS, ...raw, weights: { ...DEFAULTS.weights, ...raw.weights }, rest: { ...DEFAULTS.rest, ...raw.rest }, cur: { ...DEFAULTS.cur, ...raw.cur } };
+    if ((raw.v || 1) < 2) reorderUpperLogs(s.log);
+    s.v = 2;
+    return s;
+  } catch { return { ...structuredClone(DEFAULTS), v: 2 }; }
+}
+// Upper-day sets used to alternate press and pull-up at each ladder step. Sets are stored by position,
+// so logs saved in that order are moved to the one-exercise-at-a-time order.
+function reorderUpperLogs(log) {
+  for (const [id, e] of Object.entries(log || {})) {
+    const m = id.match(/^c\d+-w(\d+)-(Mon|Thu)$/);
+    if (!m || !e || !e.sets) continue;
+    const week = +m[1], heavy = m[2] === 'Mon';
+    if (week === 8 && heavy) continue;
+    const rounds = week === 8 ? 2 : (heavy ? HEAVY : LIGHT)[week - 1];
+    const steps = heavy ? 3 : 2, main = rounds * steps * 2;
+    const moved = {};
+    for (const [k, v] of Object.entries(e.sets)) {
+      const i = +k;
+      if (i >= main) { moved[i] = v; continue; }
+      const pos = Math.floor(i / 2);
+      moved[i % 2 ? rounds * steps + pos : pos] = v;
+    }
+    e.sets = moved;
+  }
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
 
@@ -97,29 +120,24 @@ function buildSession(week, day, weights = S.weights) {
     summary = t('sum.rounds', { n: rounds, l: ladder.join('-') });
     const restFor = (reps, last) => (last ? 'long' : reps >= 6 ? 'medium' : 'short');
 
-    for (let r = 1; r <= rounds; r++) {
-      const sets = [];
-      ladder.forEach((reps, i) => {
-        const last = i === ladder.length - 1;
-        if (upper) {
-          sets.push(set('db', reps, restFor(reps, false)));
-          sets.push(set('pu', reps, restFor(reps, last)));
-        } else {
-          sets.push(set('hs', reps, restFor(reps, last)));
-        }
-      });
-      blocks.push({ title: t('blk.round', { n: r }), hint: t(upper ? 'blk.upperHint' : 'blk.lowerHint'), sets });
-    }
-    if (upper) {
-      const kl = heavy ? [1, 2, 3] : [1, 2];
-      const kr = heavy && week < 8 ? rounds + 1 : rounds;
-      for (let r = 1; r <= kr; r++) {
+    // One exercise at a time: every round of it is finished before the next exercise starts.
+    const ladders = (ex, steps, n, hint, lastRest = 'long') => {
+      for (let r = 1; r <= n; r++) {
         blocks.push({
-          title: t('blk.kb', { n: r }), hint: t('blk.kbHint'),
-          sets: kl.map((reps, i) => set('kb', reps, i === kl.length - 1 ? 'medium' : 'short')),
+          title: t('blk.exRound', { name: exName(ex), n: r }), hint,
+          sets: steps.map((reps, i) => set(ex, reps, i === steps.length - 1 ? lastRest : restFor(reps, false))),
         });
       }
-    } else if (week < 8) {
+    };
+    const ladderHint = t('blk.ladder', { l: ladder.join('-') });
+    if (upper) {
+      ladders('db', ladder, rounds, ladderHint);
+      ladders('pu', ladder, rounds, ladderHint);
+      ladders('kb', heavy ? [1, 2, 3] : [1, 2], heavy && week < 8 ? rounds + 1 : rounds, t('blk.kbHint'), 'medium');
+    } else {
+      ladders('hs', ladder, rounds, ladderHint);
+    }
+    if (!upper && week < 8) {
       if (day === 'Tue') blocks.push({ title: t('blk.fs'), hint: t('blk.fsHint'), sets: [1, 2, 3].map(() => set('fs', 5, 'medium')) });
       else blocks.push({ title: t('blk.sw'), hint: t('blk.swHint'), sets: [1, 2, 3, 4, 5].map(() => set('sw', 10, 'short')) });
     }
