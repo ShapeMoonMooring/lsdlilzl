@@ -17,10 +17,10 @@
 
 <div id="timerbar" hidden>
   <button class="tb-main" data-act="tab" data-tab="timer" aria-label="Open timer">
-    <span id="tb-label">Rest</span>
+    <span id="tb-label"></span>
     <strong id="tb-time">0:00</strong>
   </button>
-  <button data-act="timer-add" data-sec="15">+15s</button>
+  <button data-act="timer-add" data-sec="15" data-i18n="timer.plus"></button>
   <button data-act="timer-stop" aria-label="Stop timer">✕</button>
   <div id="tb-progress"></div>
 </div>
@@ -28,13 +28,14 @@
 <div id="toast" hidden></div>
 
 <nav id="nav">
-  <button data-act="tab" data-tab="workout"><svg viewBox="0 0 24 24"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/></svg><span>Workout</span></button>
-  <button data-act="tab" data-tab="plan"><svg viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg><span>Plan</span></button>
-  <button data-act="tab" data-tab="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M10 3h4"/></svg><span>Timer</span></button>
-  <button data-act="tab" data-tab="results"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V6M17 16v-8"/></svg><span>Results</span></button>
-  <button data-act="tab" data-tab="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button>
+  <button data-act="tab" data-tab="workout"><svg viewBox="0 0 24 24"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/></svg><span data-i18n="nav.workout"></span></button>
+  <button data-act="tab" data-tab="plan"><svg viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/></svg><span data-i18n="nav.plan"></span></button>
+  <button data-act="tab" data-tab="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M10 3h4"/></svg><span data-i18n="nav.timer"></span></button>
+  <button data-act="tab" data-tab="results"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 16v-5M12 16V6M17 16v-8"/></svg><span data-i18n="nav.results"></span></button>
+  <button data-act="tab" data-tab="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span data-i18n="nav.settings"></span></button>
 </nav>
 
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
