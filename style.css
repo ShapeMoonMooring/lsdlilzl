@@ -5,8 +5,8 @@
   --line: #232a33;
   --text: #e8ebf0;
   --muted: #8b95a5;
-  --accent: #6ee7b7;
-  --accent-dim: rgba(110, 231, 183, .14);
+  --accent: #ffffff;
+  --accent-dim: rgba(255, 255, 255, .12);
   --warn: #fbbf24;
   --danger: #f87171;
   --nav-h: 62px;
@@ -64,14 +64,14 @@ details li b { color: var(--text); font-weight: 600; }
 .set input:focus, .set select:focus, .field input:focus, textarea:focus { border-color: var(--accent); }
 .set select:invalid, .set select.empty { color: var(--muted); }
 .check { width: 44px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--muted); font-size: 18px; }
-.set.done .check { background: var(--accent); border-color: var(--accent); color: #062b1c; }
+.set.done .check { background: var(--accent); border-color: var(--accent); color: #0b0d10; }
 .set.done .name, .set.done input, .set.done select { opacity: .55; }
 .set.next .name { color: var(--accent); }
 .cols { display: grid; grid-template-columns: 1fr 62px 48px 60px 44px; gap: 6px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; }
 .cols span:first-child { text-align: left; }
 
 textarea { height: 84px; text-align: left; padding: 10px; resize: vertical; }
-.btn { display: block; width: 100%; height: 50px; border-radius: 14px; background: var(--accent); color: #062b1c; font-weight: 700; margin-bottom: 10px; }
+.btn { display: block; width: 100%; height: 50px; border-radius: 14px; background: var(--accent); color: #0b0d10; font-weight: 700; margin-bottom: 10px; }
 .btn.ghost { background: var(--card); color: var(--text); border: 1px solid var(--line); font-weight: 600; }
 .btn.danger { background: none; color: var(--danger); border: 1px solid var(--line); font-weight: 600; }
 .btn:active, .check:active, .preset:active, .iconbtn:active { transform: scale(.98); }

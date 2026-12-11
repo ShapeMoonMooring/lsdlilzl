@@ -223,7 +223,7 @@ function vPlan() {
   return `
     <h1>Plan</h1><p class="muted">Cycle ${S.cycle} · 8 weeks · tap a day to open it</p>
     <h2>Sessions</h2>${rows.join('')}
-    <p class="muted small" style="margin:10px 4px">Mon upper heavy · Tue lower heavy · Thu upper light · Fri lower light. Green = finished, amber border = started.</p>
+    <p class="muted small" style="margin:10px 4px">Mon upper heavy · Tue lower heavy · Thu upper light · Fri lower light. Highlighted = finished, amber border = started.</p>
     <h2>Working weights</h2>
     <section class="card"><table>
       <tr><td>Dumbbell press</td><td>${w.db} kg</td></tr><tr><td>Pull-ups</td><td>+${w.pu} kg</td></tr>
