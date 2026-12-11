@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit · 16 kg</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#08090b;color:white}
+main{position:relative;width:min(100%,100svh,760px)}
+svg{display:block;width:100%}
+button{position:absolute;right:5%;bottom:5%;width:44px;height:44px;border:1px solid #ffffff38;border-radius:50%;background:#111216;color:white;cursor:pointer;display:grid;place-items:center}
+button:hover,button:focus-visible{background:#33353a}
+button:before{content:"";width:4px;height:12px;border-inline:3px solid}
+button[aria-label=Play]:before{width:0;height:0;border:7px solid transparent;border-left:11px solid white;border-right:none;margin-left:3px}
+</style>
+<main>
+<svg viewBox="-350 -350 700 700" role="img" aria-label="A polished black 16 kilogram kettlebell floats among orbiting stars">
+<defs>
+  <radialGradient id="sky"><stop stop-color="#42464d"/><stop offset=".62" stop-color="#17191e"/><stop offset="1" stop-color="#08090b"/></radialGradient>
+  <radialGradient id="iron" cx=".33" cy=".21" r=".8">
+    <stop stop-color="#696d74"/><stop offset=".28" stop-color="#36393f"/><stop offset=".64" stop-color="#101115"/><stop offset=".85" stop-color="#030406"/><stop offset=".96" stop-color="#22252b"/><stop offset="1" stop-color="#686b72"/>
+  </radialGradient>
+  <linearGradient id="steel">
+    <stop stop-color="#92969c"/><stop offset=".05" stop-color="#232529"/><stop offset=".18" stop-color="#090a0c"/><stop offset=".33" stop-color="#54565b"/><stop offset=".54" stop-color="#292c31"/><stop offset=".8" stop-color="#07080a"/><stop offset=".94" stop-color="#36383c"/><stop offset="1" stop-color="#999da4"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".65" y2="1">
+    <stop stop-color="white"/><stop offset=".42" stop-color="#84888e"/><stop offset=".7" stop-color="#0c0d10"/><stop offset="1" stop-color="#d9dade"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop stop-color="white"/><stop offset=".15" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <radialGradient id="shade"><stop/><stop offset="1" stop-opacity="0"/></radialGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+  <path id="grip" d="M-78 -29 C-100 -76 -132 -103 -101 -145 C-79 -175 79 -175 101 -145 C132 -103 100 -76 78 -29"/>
+  <path id="body" d="M-83 154 C-154 108 -157 5 -91 -45 C-45 -79 45 -79 91 -45 C157 5 154 108 83 154 Q77 159 65 159 H-65 Q-77 159 -83 154Z"/>
+  <path id="spark" fill="white" d="M0 -17 Q1 -1 12 0 Q1 1 0 17 Q-1 1 -12 0 Q-1 -1 0 -17"/>
+</defs>
+<circle r="350" fill="url(#sky)"/>
+<g fill="none" stroke="#fff" opacity=".22">
+  <circle r="260" stroke-dasharray="1 7.168"/>
+  <circle r="233" opacity=".4"/>
+  <path d="M0 -273v24 M0 273v-24 M-273 0h24 M273 0h-24"/>
+</g>
+<ellipse id="shadow" cy="222" rx="150" ry="19" fill="url(#shade)"/>
+<g id="back"></g>
+<g id="bell">
+  <g fill="none" stroke-linecap="round">
+    <use href="#grip" stroke="url(#rim)" stroke-width="49"/>
+    <use href="#grip" stroke="url(#steel)" stroke-width="45"/>
+    <use href="#grip" stroke="#020305" stroke-width="20" opacity=".5" filter="url(#soft)" transform="translate(1 6)"/>
+    <path d="M-125 -115 Q-128 -169 -67 -178 Q-18 -187 42 -181" stroke="white" opacity=".85" stroke-width="4" filter="url(#soft)"/>
+    <path d="M-118 -145 Q-101 -184 -9 -183 M92 -120 Q90 -145 45 -144" stroke="#fff" opacity=".8" stroke-width="2"/>
+  </g>
+  <use href="#body" fill="url(#iron)" stroke="url(#rim)" stroke-width="2"/>
+  <g fill="none" stroke="white" stroke-linecap="round">
+    <path d="M-129 49 Q-123 -40 -31 -61" opacity=".36" filter="url(#soft)" stroke-width="8"/>
+    <path d="M-131 33 Q-118 -41 -37 -63 M104 131 Q138 92 130 34" stroke-width="2" opacity=".8"/>
+    <path d="M-104 -2 Q-87 -31 -51 -40" stroke-width="10" opacity=".2" filter="url(#soft)"/>
+  </g>
+  <g transform="translate(0 46)" text-anchor="middle" fill="#fafafa" font-family="Arial,sans-serif">
+    <circle r="66" fill="#090a0d" fill-opacity=".54" stroke="url(#rim)" stroke-width="1.5"/>
+    <circle r="60" fill="none" stroke="#fff" opacity=".16"/>
+    <text y="13" x="-2" font-size="68" letter-spacing="-4" font-weight="bold">16</text>
+    <text y="38" x="3" font-size="14" letter-spacing="6" font-weight="bold">KG</text>
+  </g>
+  <use href="#spark" x="-103" y="-161" id="glint"/>
+</g>
+<g id="front"></g>
+</svg>
+<button aria-label="Pause"></button>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const button = document.querySelector('button');
+function orbit(tilt, radius, height, speed, offset) {
+  const arc = sweep => `M${-radius} 0 A${radius} ${height} 0 0 ${sweep} ${radius} 0`;
+  const halves = ['back','front'].map((layer,i) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('transform', 'rotate('+tilt+')');
+    g.innerHTML = `<path d="${arc(1-i)}" fill="none" stroke="white" opacity="${i ? .54 : .28}"/>
+      <g><circle r="26" fill="url(#glow)"/><use href="#spark"/><circle r="3" fill="white"/></g>`;
+    get(layer).append(g);
+    return g.lastElementChild;
+  });
+  return time => {
+    const a = speed*time + offset, z = Math.sin(a);
+    halves.forEach((star,i) => {
+      star.style.display = i === Number(z>=0) ? '' : 'none';
+      star.setAttribute('transform',`translate(${radius*Math.cos(a)} ${height*z}) rotate(${-tilt}) scale(${.83+.32*z})`);
+    });
+  };
+}
+const stars = [orbit(-22,298,79,1,.58), orbit(32,276,86,-1.5,3.37)];
+function draw(t) {
+  const lift = Math.sin(t*2);
+  get('bell').setAttribute('transform',`translate(0 ${-15*lift}) rotate(${3*Math.sin(t)})`);
+  get('shadow').setAttribute('rx',145+19*lift);
+  get('shadow').style.opacity=.82-.18*lift;
+  get('glint').style.opacity=Math.pow((1+Math.cos(4*t))/2,6);
+  stars.forEach(move=>move(t));
+}
+let elapsed=0, start, frame;
+function animate(now) {
+  draw((elapsed+now-start)*Math.PI/6000);
+  frame=requestAnimationFrame(animate);
+}
+function play(on) {
+  button.setAttribute('aria-label',on?'Pause':'Play');
+  if(on){start=performance.now(); animate(start)}
+  else if(frame){cancelAnimationFrame(frame);elapsed+=performance.now()-start;frame=null}
+}
+draw(0);
+play(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+button.onclick=()=>play(!frame);
+</script>
+</html>
