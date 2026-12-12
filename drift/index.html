@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift — Living landscapes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ffca98;color:#281c23;font:15px Arial,sans-serif;overflow:hidden}
+main{height:100dvh;isolation:isolate;position:relative;--edge:5vw}
+canvas,.grain{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.grain{background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.75' d='M0 0h180v180H0z'/%3E%3C/svg%3E");mix-blend-mode:soft-light;opacity:.64}
+header,footer,button,.brand,nav,.steps{display:flex;align-items:center}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);justify-content:space-between}
+header{top:5vh}
+.brand{font:bold 32px Georgia,serif;letter-spacing:-1.5px;gap:10px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;gap:10px;justify-content:center;padding:0;transition:background .3s,transform .3s}
+button:hover{transform:scale(1.06)}
+button:active{transform:scale(.96)}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:40px;height:40px}
+nav{gap:28px}
+#sound{border:1px solid #281c2370;padding:10px 19px;border-radius:40px;font-size:14px}
+#sound:hover{background:#ffffff36}
+#sound path{transform-origin:center;animation:pulse .68s alternate infinite;animation-play-state:paused}
+#sound[aria-pressed=true] path{animation-play-state:running}
+#sound path:nth-child(even){animation-delay:-.5s}
+@keyframes pulse{to{transform:scaleY(.35)}}
+section{position:absolute;left:8vw;top:25%;pointer-events:none}
+small{display:flex;align-items:center;gap:15px;font:bold 11px Arial;letter-spacing:3px;text-transform:uppercase}
+small:before{content:'';width:42px;height:1px;background:currentColor}
+h1{font:normal min(11.4vw,18vh) /.86 'Times New Roman',serif;letter-spacing:-.065em;margin:3.4vh 0 0}
+footer{bottom:6vh;color:#fff4dc}
+.round{width:52px;height:52px;border:1px solid #fff4dc80;border-radius:50%}
+.round:hover{background:#ffffff29}
+.steps{gap:12px}
+.track{display:flex;gap:5px;margin:0 4px}
+.track button{width:clamp(24px,3vw,56px);height:38px}
+.track button:before{content:'';background:currentColor;height:2px;width:100%;opacity:.3}
+.track button[aria-current=true]:before{opacity:1}
+output,.total{font:13px Arial;letter-spacing:1px}
+output{margin-left:20px}
+.total{opacity:.65}
+#motion{height:46px;font-size:14px}
+#motion svg{width:16px}
+@media(max-width:650px){
+main{--edge:6vw}header{top:4vh}nav{gap:16px}.brand{font-size:27px}.brand svg{width:34px}
+#sound{font-size:13px;padding:7px 13px}
+section{top:22%;left:7vw}h1{font-size:min(22vw,14vh)}
+footer{bottom:5vh}.round{width:42px;height:42px}.steps{gap:8px}output{margin-left:6px}
+#motion span{display:none}#motion{width:42px;height:42px;border:1px solid #fff4dc80;border-radius:50%}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}#sound path{animation:none}}
+</style>
+<main>
+<canvas aria-hidden="true"></canvas><div class="grain"></div>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" stroke="none"><path fill="currentColor" stroke="none" d="M1 19a19 19 0 0 1 38 0ZM1 21h38l-.7 3H1.7ZM2.6 26h34.8l-1.8 3H4.4ZM6 31h28l-3.7 3H9.7ZM13 36h14Q20 39 13 36"/></svg>Drift</div>
+<nav>
+<button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 10v4"/><path d="M7 6v12"/><path d="M12 2v20"/><path d="M17 7v10"/><path d="M22 10v4"/></svg><span>Sound off</span></button>
+<button id="full" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</nav>
+</header>
+<section aria-live="polite"><small>Landscape 01</small><h1>Ember<br>Valley</h1></section>
+<footer>
+<div class="steps">
+<button class="round" id="prev" aria-label="Previous landscape"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+<button class="round" id="next" aria-label="Next landscape"><svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+<output>01</output><div class="track"></div><span class="total">03</span>
+</div>
+<button id="motion"><svg viewBox="0 0 16 16"><path stroke-width="3" d="M5 3v10m6-10v10"/></svg><span>Pause motion</span></button>
+</footer>
+</main>
+<script src="scene.js"></script>
+</html>
